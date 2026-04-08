@@ -1,0 +1,725 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+.app{display:flex;height:100vh;min-height:700px;background:var(--color-background-tertiary);font-family:var(--font-sans);}
+.sidebar{width:210px;min-width:210px;background:var(--color-background-secondary);border-right:0.5px solid var(--color-border-tertiary);display:flex;flex-direction:column;padding:16px 0;overflow-y:auto;}
+.sb-logo{padding:0 16px 14px;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:6px;}
+.sb-logo h1{font-size:15px;font-weight:500;color:var(--color-text-primary);}
+.sb-logo p{font-size:11px;color:var(--color-text-secondary);margin-top:1px;}
+.nav-sec{padding:4px 0;}
+.nav-lbl{font-size:10px;font-weight:500;color:var(--color-text-tertiary);padding:0 16px 3px;letter-spacing:.06em;text-transform:uppercase;}
+.ni{display:flex;align-items:center;gap:8px;padding:6px 16px;cursor:pointer;font-size:13px;color:var(--color-text-secondary);}
+.ni:hover{background:var(--color-background-primary);color:var(--color-text-primary);}
+.ni.active{background:var(--color-background-primary);color:var(--color-text-primary);font-weight:500;}
+.ni-ico{font-size:13px;width:16px;text-align:center;}
+.main{flex:1;overflow-y:auto;}
+.page{display:none;padding:26px 30px;max-width:1040px;}
+.page.active{display:block;}
+.ph{margin-bottom:20px;}
+.pt{font-size:22px;font-weight:500;color:var(--color-text-primary);}
+.ps{font-size:13px;color:var(--color-text-secondary);margin-top:3px;}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px 20px;}
+.mc{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:13px 15px;}
+.ml{font-size:12px;color:var(--color-text-secondary);margin-bottom:3px;}
+.mv{font-size:21px;font-weight:500;color:var(--color-text-primary);}
+.ms{font-size:11px;color:var(--color-text-tertiary);margin-top:1px;}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+.mb8{margin-bottom:8px;}.mb12{margin-bottom:12px;}.mb16{margin-bottom:16px;}.mb20{margin-bottom:20px;}.mb24{margin-bottom:24px;}
+.st{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:11px;}
+.tag{display:inline-flex;align-items:center;padding:2px 7px;border-radius:var(--border-radius-md);font-size:11px;font-weight:500;}
+.tg{background:#EAF3DE;color:#3B6D11;}.tb{background:#E6F1FB;color:#0C447C;}.ta{background:#FAEEDA;color:#633806;}.tr{background:#FCEBEB;color:#791F1F;}.tp{background:#EEEDFE;color:#3C3489;}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:transparent;color:var(--color-text-primary);font-size:12px;cursor:pointer;font-family:var(--font-sans);}
+.btn:hover{background:var(--color-background-secondary);}
+.btnp{background:#185FA5;color:white;border-color:#185FA5;}.btnp:hover{background:#0C447C;}
+.btnd{background:transparent;color:#A32D2D;border-color:#F09595;}.btnd:hover{background:#FCEBEB;}
+.inp{width:100%;padding:7px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:13px;font-family:var(--font-sans);}
+.inp:focus{outline:none;border-color:#185FA5;}
+.inp-sm{padding:5px 7px;font-size:12px;}
+.rb{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.fl{display:flex;align-items:center;gap:8px;}
+.fl-end{display:flex;align-items:center;gap:8px;justify-content:flex-end;}
+.flb{display:flex;align-items:center;justify-content:space-between;}
+.pb{width:100%;height:5px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden;}
+.pbf{height:100%;border-radius:3px;}
+.pi{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.pi:last-child{border-bottom:none;}
+.pn{font-size:13px;font-weight:500;color:var(--color-text-primary);}
+.pv{font-size:14px;font-weight:500;color:#185FA5;}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.32);display:flex;align-items:center;justify-content:center;z-index:200;}
+.mc-box{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:20px;width:440px;max-width:94vw;max-height:88vh;overflow-y:auto;}
+.mc-box h3{font-size:15px;font-weight:500;margin-bottom:14px;color:var(--color-text-primary);}
+.fr{margin-bottom:10px;}
+.fl2{display:block;font-size:12px;color:var(--color-text-secondary);margin-bottom:4px;}
+.month-sel{padding:6px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:13px;font-family:var(--font-sans);cursor:pointer;}
+.month-sel:focus{outline:none;border-color:#185FA5;}
+.ex-hdr{display:grid;grid-template-columns:minmax(0,2fr) 80px 60px 70px 32px;gap:6px;padding:0 0 6px;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:4px;}
+.ex-hdr span{font-size:11px;color:var(--color-text-tertiary);}
+.ex-row{display:grid;grid-template-columns:minmax(0,2fr) 80px 60px 70px 32px;gap:6px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary);align-items:center;}
+.ex-row:last-child{border-bottom:none;}
+.ex-name{font-size:12px;color:var(--color-text-primary);}
+.ex-best{font-size:10px;color:var(--color-text-tertiary);margin-top:1px;}
+.wk-btns{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:14px;}
+.wkb{padding:4px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:transparent;color:var(--color-text-secondary);font-size:12px;cursor:pointer;font-family:var(--font-sans);}
+.wkb.active{background:#185FA5;color:white;border-color:#185FA5;}
+.note-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 13px;margin-bottom:6px;}
+.note-date{font-size:11px;color:var(--color-text-tertiary);margin-bottom:3px;}
+.note-text{font-size:13px;color:var(--color-text-primary);line-height:1.5;}
+.ses-row{display:flex;align-items:flex-start;justify-content:space-between;padding:9px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.ses-row:last-child{border-bottom:none;}
+textarea.inp{resize:vertical;min-height:70px;}
+.bill-edit-row{display:grid;grid-template-columns:minmax(0,2fr) 90px 90px 70px 90px auto;gap:6px;align-items:center;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.bill-edit-row:last-child{border-bottom:none;}
+</style>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Harvey personal dashboard</h2>
+
+<div class="app">
+<div class="sidebar">
+  <div class="sb-logo"><h1>Harvey</h1><p>Personal dashboard</p></div>
+  <div class="nav-sec">
+    <div class="nav-lbl">Overview</div>
+    <div class="ni active" onclick="nav('home',this)"><span class="ni-ico">⌂</span>Home</div>
+    <div class="ni" onclick="nav('notes',this)"><span class="ni-ico">✎</span>Daily notes</div>
+    <div class="ni" onclick="nav('important',this)"><span class="ni-ico">★</span>Important</div>
+  </div>
+  <div class="nav-sec">
+    <div class="nav-lbl">Finance</div>
+    <div class="ni" onclick="nav('budget',this)"><span class="ni-ico">◈</span>Budget</div>
+    <div class="ni" onclick="nav('bills',this)"><span class="ni-ico">◉</span>Bills</div>
+    <div class="ni" onclick="nav('savings',this)"><span class="ni-ico">◇</span>Savings</div>
+  </div>
+  <div class="nav-sec">
+    <div class="nav-lbl">Work</div>
+    <div class="ni" onclick="nav('projects',this)"><span class="ni-ico">▦</span>Projects</div>
+  </div>
+  <div class="nav-sec">
+    <div class="nav-lbl">Life</div>
+    <div class="ni" onclick="nav('wishlist',this)"><span class="ni-ico">✦</span>Wishlist</div>
+    <div class="ni" onclick="nav('fitness',this)"><span class="ni-ico">◈</span>Fitness</div>
+    <div class="ni" onclick="nav('weight',this)"><span class="ni-ico">◉</span>Weight tracker</div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <div class="ph"><div class="pt">Good morning, Harvey</div><div class="ps" id="home-date"></div></div>
+  <div class="g4 mb20" id="hm"></div>
+  <div class="g2 mb16">
+    <div class="card"><div class="st">Upcoming bills</div><div id="h-bills"></div></div>
+    <div class="card">
+      <div class="st">Today's note</div>
+      <div id="h-note"></div>
+      <textarea class="inp" id="h-note-inp" placeholder="Write something about today..." style="margin-top:8px;min-height:60px;font-size:13px;resize:none;"></textarea>
+      <div style="margin-top:8px;"><button class="btn btnp" onclick="saveHomeNote()">Save note</button></div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card"><div class="st">Project progress</div><div id="h-proj"></div></div>
+    <div class="card"><div class="st">Weight trend</div><div style="position:relative;height:150px"><canvas id="wc-home" role="img" aria-label="Weight trend">Weight data</canvas></div></div>
+  </div>
+</div>
+
+<!-- DAILY NOTES -->
+<div id="page-notes" class="page">
+  <div class="ph rb"><div><div class="pt">Daily notes</div><div class="ps">A note for every day</div></div><button class="btn btnp" onclick="openModal('note')">+ Add note</button></div>
+  <div id="notes-list"></div>
+</div>
+
+<!-- IMPORTANT -->
+<div id="page-important" class="page">
+  <div class="ph rb"><div><div class="pt">Important</div><div class="ps">Pinned tasks</div></div><button class="btn btnp" onclick="openModal('important')">+ Add</button></div>
+  <div id="imp-list"></div>
+</div>
+
+<!-- BUDGET -->
+<div id="page-budget" class="page">
+  <div class="ph">
+    <div class="rb mb16">
+      <div><div class="pt">Budget</div><div class="ps" id="budget-month-label">Monthly overview</div></div>
+      <div class="fl">
+        <select class="month-sel" id="budget-month-sel" onchange="onBudgetMonthChange()"></select>
+        <button class="btn btnp" onclick="openModal('pocket')">+ Pocket</button>
+        <button class="btn btnp" onclick="openModal('income')">+ Income</button>
+      </div>
+    </div>
+  </div>
+  <div class="g4 mb16" id="bm"></div>
+  <div class="g2 mb16">
+    <div class="card">
+      <div class="flb mb12"><div class="st" style="margin:0">Revolut pockets</div><button class="btn" style="font-size:11px" onclick="openModal('pocket')">+ Add</button></div>
+      <div id="pockets-list"></div>
+    </div>
+    <div class="card">
+      <div class="flb mb12"><div class="st" style="margin:0">Income this month</div><button class="btn" style="font-size:11px" onclick="openModal('income')">+ Add</button></div>
+      <div id="income-list"></div>
+    </div>
+  </div>
+  <div class="card mb16">
+    <div class="flb mb12"><div class="st" style="margin:0">Bills this month</div><span id="budget-bills-total" class="tag tr"></span></div>
+    <div id="budget-bills-list"></div>
+  </div>
+  <div class="card">
+    <div class="st">Monthly summary</div>
+    <div id="budget-summary"></div>
+  </div>
+</div>
+
+<!-- BILLS -->
+<div id="page-bills" class="page">
+  <div class="ph rb"><div><div class="pt">Bills</div><div class="ps">Edit, add or remove recurring bills</div></div><button class="btn btnp" onclick="openModal('bill')">+ Add bill</button></div>
+  <div class="g3 mb16" id="bills-m"></div>
+  <div class="card">
+    <div style="display:grid;grid-template-columns:minmax(0,2fr) 90px 90px 70px 90px 60px;gap:6px;padding-bottom:8px;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:4px;">
+      <span style="font-size:11px;color:var(--color-text-tertiary)">Name</span>
+      <span style="font-size:11px;color:var(--color-text-tertiary)">Amount (€)</span>
+      <span style="font-size:11px;color:var(--color-text-tertiary)">Category</span>
+      <span style="font-size:11px;color:var(--color-text-tertiary)">Due day</span>
+      <span style="font-size:11px;color:var(--color-text-tertiary)">Status</span>
+      <span style="font-size:11px;color:var(--color-text-tertiary)"></span>
+    </div>
+    <div id="bills-list"></div>
+  </div>
+</div>
+
+<!-- SAVINGS -->
+<div id="page-savings" class="page">
+  <div class="ph rb"><div><div class="pt">Savings</div><div class="ps">Track over time</div></div><button class="btn btnp" onclick="openModal('saving')">+ Log</button></div>
+  <div class="g3 mb16" id="sav-m"></div>
+  <div class="card mb16"><div class="st">Savings over time</div><div style="position:relative;height:200px"><canvas id="sav-chart" role="img" aria-label="Savings chart">Savings data</canvas></div></div>
+  <div class="card"><div id="sav-list"></div></div>
+</div>
+
+<!-- PROJECTS -->
+<div id="page-projects" class="page">
+  <div class="ph rb"><div><div class="pt">Work projects</div></div><button class="btn btnp" onclick="openModal('project')">+ Project</button></div>
+  <div class="card mb16"><div class="st">Completion overview</div><div style="position:relative;height:190px"><canvas id="proj-chart" role="img" aria-label="Project chart">Project data</canvas></div></div>
+  <div id="proj-list"></div>
+</div>
+
+<!-- WISHLIST -->
+<div id="page-wishlist" class="page">
+  <div class="ph rb"><div><div class="pt">Wishlist</div></div><button class="btn btnp" onclick="openModal('wish')">+ Add</button></div>
+  <div class="g2" id="wish-list"></div>
+</div>
+
+<!-- FITNESS -->
+<div id="page-fitness" class="page">
+  <div class="ph rb"><div><div class="pt">Fitness</div><div class="ps">Workout tracker</div></div><button class="btn btnp" onclick="openModal('workout')">+ Log session</button></div>
+  <div class="g3 mb16" id="fit-m"></div>
+  <div class="wk-btns" id="wk-btns"></div>
+  <div class="g2 mb16">
+    <div class="card"><div class="st">Push</div><div class="ex-hdr"><span>Exercise</span><span>Reps</span><span>Sets</span><span>Weight</span><span></span></div><div id="push-list"></div></div>
+    <div class="card"><div class="st">Pull</div><div class="ex-hdr"><span>Exercise</span><span>Reps</span><span>Sets</span><span>Weight</span><span></span></div><div id="pull-list"></div></div>
+  </div>
+  <div class="g2 mb16">
+    <div class="card"><div class="st">Legs</div><div class="ex-hdr"><span>Exercise</span><span>Reps</span><span>Sets</span><span>Weight</span><span></span></div><div id="legs-list"></div></div>
+    <div class="card"><div class="st">Session log</div><div id="ses-log"></div></div>
+  </div>
+</div>
+
+<!-- WEIGHT TRACKER -->
+<div id="page-weight" class="page">
+  <div class="ph rb"><div><div class="pt">Weight tracker</div><div class="ps">Log and visualise your progress</div></div><button class="btn btnp" onclick="openModal('weight')">+ Log weight</button></div>
+  <div class="g4 mb16" id="wt-metrics"></div>
+  <div class="card mb16"><div class="st">Progress chart</div><div style="position:relative;height:240px"><canvas id="wt-chart-main" role="img" aria-label="Weight progress chart">Weight data</canvas></div></div>
+  <div class="card">
+    <div class="st">Weight log</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;padding-bottom:8px;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:4px;">
+      <span style="font-size:11px;color:var(--color-text-tertiary)">Date</span>
+      <span style="font-size:11px;color:var(--color-text-tertiary)">Weight (kg)</span>
+      <span></span>
+    </div>
+    <div id="wt-log"></div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="mo" style="display:none" onclick="if(event.target===this)closeModal()">
+  <div class="mc-box">
+    <h3 id="modal-title">Add</h3>
+    <div id="modal-body"></div>
+    <div class="fl-end" style="margin-top:14px;gap:8px;">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn btnp" onclick="saveModal()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const TODAY=new Date();
+const TODAYSTR=TODAY.toISOString().split('T')[0];
+const mkKey=(y,m)=>`${y}-${String(m).padStart(2,'0')}`;
+const curKey=mkKey(TODAY.getFullYear(),TODAY.getMonth()+1);
+
+const S={
+  activeModal:null,
+  currentWeek:6,
+  bills:[
+    {id:1,name:'Rent',amount:1200,due:1,cat:'Housing',active:true},
+    {id:2,name:'Electricity',amount:80,due:5,cat:'Utilities',active:true},
+    {id:3,name:'Phone',amount:35,due:10,cat:'Utilities',active:true},
+    {id:4,name:'Netflix',amount:16,due:15,cat:'Entertainment',active:true},
+    {id:5,name:'Gym',amount:45,due:1,cat:'Health',active:true},
+    {id:6,name:'Spotify',amount:11,due:20,cat:'Entertainment',active:true},
+  ],
+  pockets:[
+    {id:1,name:'Main account',color:'#185FA5'},
+    {id:2,name:'Holidays',color:'#1D9E75'},
+    {id:3,name:'Emergency',color:'#BA7517'},
+    {id:4,name:'Groceries',color:'#D85A30'},
+  ],
+  monthlyData:{},
+  savings:[
+    {id:1,label:'Jan 2026',amount:400},
+    {id:2,label:'Feb 2026',amount:550},
+    {id:3,label:'Mar 2026',amount:480},
+    {id:4,label:'Apr 2026',amount:600},
+  ],
+  projects:[
+    {id:1,name:'Client Website',color:'#185FA5',todos:[
+      {id:1,text:'Set up dev environment',done:true,important:false},
+      {id:2,text:'Design homepage',done:true,important:true},
+      {id:3,text:'Build navigation',done:false,important:false},
+      {id:4,text:'Integrate CMS',done:false,important:true},
+    ]},
+    {id:2,name:'Internal App',color:'#1D9E75',todos:[
+      {id:1,text:'Write API spec',done:true,important:false},
+      {id:2,text:'Build auth',done:false,important:true},
+      {id:3,text:'Dashboard UI',done:false,important:false},
+    ]},
+    {id:3,name:'Portfolio',color:'#BA7517',todos:[
+      {id:1,text:'Update case studies',done:false,important:false},
+      {id:2,text:'Write about me',done:false,important:false},
+    ]},
+  ],
+  wishlist:[
+    {id:1,name:'Trip to Japan',cat:'Travel',ico:'✈'},
+    {id:2,name:'Learn piano',cat:'Skills',ico:'♪'},
+    {id:3,name:'Visit Amalfi Coast',cat:'Travel',ico:'⛵'},
+    {id:4,name:'Read 12 books',cat:'Personal',ico:'◉'},
+    {id:5,name:'Run a 10k',cat:'Fitness',ico:'◈'},
+  ],
+  important:[],
+  notes:[
+    {id:1,date:'2026-04-07',text:'Good day overall. Hit all workouts and stayed on budget.'},
+    {id:2,date:'2026-04-06',text:'Freelance project going well. Need to follow up on invoice.'},
+  ],
+  weightLog:[
+    {id:1,date:'2026-02-20',kg:97.1},
+    {id:2,date:'2026-02-24',kg:96.5},
+    {id:3,date:'2026-03-03',kg:95.8},
+    {id:4,date:'2026-03-10',kg:94.8},
+    {id:5,date:'2026-03-17',kg:95.2},
+    {id:6,date:'2026-03-24',kg:93.0},
+    {id:7,date:'2026-03-31',kg:92.2},
+    {id:8,date:'2026-04-07',kg:91.7},
+  ],
+  workoutDef:{
+    push:[
+      {name:'Side Lateral Raise',weeks:['15–13–12','15','12-12/-10','12','13','13','14–13–13'],weights:['7.5','7.5','10','9','9','9','9']},
+      {name:"Fly's",weeks:['12-12','12','12–12-12','12','11-10','11-11','10–10–10'],weights:['59','59','64','—','73','73','73']},
+      {name:'Incline Barbell Press',weeks:['10--9--9','12–12–9','7','8','9','10--10–9','9'],weights:['50','50','55','50','50','50','50']},
+      {name:'Flat Barbell Press',weeks:['10--10--9','8–8–10','10–10–8','10–10-10','10--9--10','10-8-8','10–9–9'],weights:['60','60','60','60','60,65,60','60,65,65','60,65x2']},
+      {name:'Smith Machine Press',weeks:['—','8–8–8','8–8–7','8','8','9','9–8–8'],weights:['—','30','30','30','30','30','32.5']},
+      {name:'Tricep Push Down',weeks:['12–10-8','10','12-10–10','12--12--8','12--12--8','10.10.10','8–7–8'],weights:['36','36','36','36','36','36','—']},
+    ],
+    pull:[
+      {name:'Rear Delt Fly',weeks:['—','10','10','10–9–8','10','10-10--9','10'],weights:['—','41','45','50','50','55','58']},
+      {name:'Bent Over Row',weeks:['10--9--9','10','7--8–7','10–8–8','10–9–8','8','8'],weights:['70','70','75','70','70','75','75']},
+      {name:'Wide Grip Pulldown',weeks:['10–9–9','10','9--9--8','10–7–9','10-8--8','10','6--10--9'],weights:['50','50','55','55','55','55','60']},
+      {name:'T-Bar Row',weeks:['10–10–10','8','10','8','10','8','8'],weights:['25','27.5','27.5','30','30','32.5','32.5']},
+      {name:'Neutral Grip Pulldown',weeks:['10','10','12','12–9–10','10-10--9','12','12'],weights:['50','50','50','55','55','55','60']},
+      {name:'Bicep Curl',weeks:['10','12','10','10–9–10','11-10','12-12','7–6–6'],weights:['25','25','32.5','32.5','32.5','32.5','35']},
+    ],
+    legs:[
+      {name:'Hamstring Curl',weeks:['12','12','12','12','12–12–11','10','10'],weights:['54','59','64','68','73','77','77']},
+      {name:'Quad Extension',weeks:['12','12','12','12','12-12','12','12'],weights:['69','74','77','82','86','92','95']},
+      {name:'Bulgarian Split Squat',weeks:['10','10','10','10','10','8','8'],weights:['40','42.5','45','47.5','50','52.5','52.5']},
+    ],
+  },
+  sessions:[],
+  customSets:{},
+};
+
+// Initialise monthly data for current month with defaults
+function getMonthData(key){
+  if(!S.monthlyData[key]){
+    S.monthlyData[key]={
+      pocketAmounts:{},
+      income:[{id:1,name:'Salary',amount:3800,freq:'Monthly'},{id:2,name:'Freelance',amount:400,freq:'Variable'}],
+    };
+    S.pockets.forEach(p=>{ S.monthlyData[key].pocketAmounts[p.id]=0; });
+  }
+  return S.monthlyData[key];
+}
+
+let charts={};
+function destroyChart(k){if(charts[k]){charts[k].destroy();delete charts[k];}}
+function euro(n){return '€'+Math.round(n).toLocaleString('en-IE');}
+function fmtDate(d){const dt=new Date(d+'T12:00:00');return dt.toLocaleDateString('en-IE',{weekday:'short',day:'numeric',month:'long',year:'numeric'});}
+
+function nav(id,el){
+  document.querySelectorAll('.ni').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
+  if(el)el.classList.add('active');
+  document.getElementById('page-'+id).classList.add('active');
+  ({home:renderHome,notes:renderNotes,important:renderImportant,budget:renderBudget,bills:renderBills,savings:renderSavings,projects:renderProjects,wishlist:renderWishlist,fitness:renderFitness,weight:renderWeightPage})[id]?.();
+}
+
+/* ── HOME ── */
+function renderHome(){
+  const d=new Date();
+  document.getElementById('home-date').textContent=d.toLocaleDateString('en-IE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const md=getMonthData(curKey);
+  const totalPockets=S.pockets.reduce((a,p)=>a+(md.pocketAmounts[p.id]||0),0);
+  const totalIncome=md.income.reduce((a,i)=>a+i.amount,0);
+  const totalBills=S.bills.filter(b=>b.active).reduce((a,b)=>a+b.amount,0);
+  const allT=S.projects.flatMap(p=>p.todos);
+  document.getElementById('hm').innerHTML=`
+    <div class="mc"><div class="ml">Pockets (${MONTHS[d.getMonth()].slice(0,3)})</div><div class="mv">${euro(totalPockets)}</div></div>
+    <div class="mc"><div class="ml">Income (${MONTHS[d.getMonth()].slice(0,3)})</div><div class="mv">${euro(totalIncome)}</div></div>
+    <div class="mc"><div class="ml">Bills (${MONTHS[d.getMonth()].slice(0,3)})</div><div class="mv">${euro(totalBills)}</div></div>
+    <div class="mc"><div class="ml">Tasks done</div><div class="mv">${allT.filter(t=>t.done).length}/${allT.length}</div></div>`;
+  document.getElementById('h-bills').innerHTML=S.bills.filter(b=>b.active).slice(0,4).map(b=>`<div class="pi"><span class="pn">${b.name}</span><div class="fl"><span class="tag tb">Due ${b.due}th</span><span style="font-size:13px;font-weight:500">${euro(b.amount)}</span></div></div>`).join('');
+  const tn=S.notes.find(n=>n.date===TODAYSTR);
+  document.getElementById('h-note').innerHTML=tn?`<div style="font-size:13px;color:var(--color-text-secondary);font-style:italic;line-height:1.5">"${tn.text}"</div><div style="font-size:11px;color:var(--color-text-tertiary);margin-top:4px">Today</div>`:'<div style="font-size:13px;color:var(--color-text-tertiary)">No note yet for today.</div>';
+  document.getElementById('h-proj').innerHTML=S.projects.map(p=>{const d=p.todos.filter(t=>t.done).length,tot=p.todos.length,pct=tot?Math.round(d/tot*100):0;return `<div style="margin-bottom:10px"><div class="flb" style="margin-bottom:4px"><span style="font-size:13px;font-weight:500">${p.name}</span><span style="font-size:12px;color:var(--color-text-secondary)">${d}/${tot}</span></div><div class="pb"><div class="pbf" style="width:${pct}%;background:${p.color}"></div></div></div>`;}).join('');
+  setTimeout(()=>{
+    destroyChart('wc-home');
+    const ctx=document.getElementById('wc-home');
+    if(!ctx)return;
+    const sorted=[...S.weightLog].sort((a,b)=>a.date.localeCompare(b.date));
+    charts['wc-home']=new Chart(ctx,{type:'line',data:{labels:sorted.map(d=>d.date.slice(5)),datasets:[{label:'kg',data:sorted.map(d=>d.kg),borderColor:'#185FA5',backgroundColor:'rgba(24,95,165,.08)',tension:.4,pointRadius:3,fill:true}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{font:{size:10},callback:v=>v+'kg'},grid:{color:'rgba(128,128,128,.1)'}},x:{ticks:{font:{size:9}},grid:{display:false}}}}});
+  },80);
+}
+function saveHomeNote(){
+  const val=document.getElementById('h-note-inp').value.trim();if(!val)return;
+  const ex=S.notes.findIndex(n=>n.date===TODAYSTR);
+  if(ex>=0)S.notes[ex].text=val;else S.notes.unshift({id:Date.now(),date:TODAYSTR,text:val});
+  document.getElementById('h-note-inp').value='';renderHome();
+}
+
+/* ── NOTES ── */
+function renderNotes(){
+  const sorted=[...S.notes].sort((a,b)=>b.date.localeCompare(a.date));
+  document.getElementById('notes-list').innerHTML=sorted.length?sorted.map(n=>`<div class="note-card"><div class="flb"><div class="note-date">${fmtDate(n.date)}</div><button onclick="deleteNote(${n.id})" style="background:none;border:none;cursor:pointer;font-size:12px;color:var(--color-text-tertiary)">✕</button></div><div class="note-text">${n.text}</div></div>`).join(''):'<div style="color:var(--color-text-tertiary);font-size:13px;padding:20px 0;text-align:center">No notes yet.</div>';
+}
+function deleteNote(id){S.notes=S.notes.filter(n=>n.id!==id);renderNotes();}
+
+/* ── IMPORTANT ── */
+function renderImportant(){
+  const el=document.getElementById('imp-list');if(!el)return;
+  const all=[...S.important];
+  S.projects.forEach(p=>p.todos.forEach(t=>{const ref=`${p.id}-${t.id}`;if(t.important&&!all.find(x=>x.ref===ref))all.push({id:ref,ref,text:t.text,source:p.name});}));
+  el.innerHTML=all.length?all.map(i=>`<div style="display:flex;align-items:center;gap:9px;padding:9px 13px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);margin-bottom:6px;"><div style="width:6px;height:6px;border-radius:50%;background:#185FA5;min-width:6px"></div><span style="flex:1;font-size:13px">${i.text}</span><span class="tag tp">${i.source}</span></div>`).join(''):'<div style="color:var(--color-text-tertiary);font-size:13px;padding:24px 0;text-align:center">No important tasks yet.</div>';
+}
+
+/* ── BUDGET (month-by-month) ── */
+function buildMonthOptions(selId){
+  const sel=document.getElementById(selId);if(!sel)return;
+  const cur=new Date();sel.innerHTML='';
+  for(let i=-4;i<=9;i++){
+    const d=new Date(cur.getFullYear(),cur.getMonth()+i,1);
+    const key=mkKey(d.getFullYear(),d.getMonth()+1);
+    const lbl=`${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+    const opt=document.createElement('option');
+    opt.value=key;opt.textContent=lbl;
+    if(key===S.budgetViewMonth)opt.selected=true;
+    sel.appendChild(opt);
+  }
+}
+function onBudgetMonthChange(){
+  S.budgetViewMonth=document.getElementById('budget-month-sel').value;
+  renderBudget();
+}
+function renderBudget(){
+  if(!S.budgetViewMonth)S.budgetViewMonth=curKey;
+  buildMonthOptions('budget-month-sel');
+  const [yr,mo]=S.budgetViewMonth.split('-').map(Number);
+  const mLabel=`${MONTHS[mo-1]} ${yr}`;
+  document.getElementById('budget-month-label').textContent=mLabel;
+  const md=getMonthData(S.budgetViewMonth);
+  const totalPockets=S.pockets.reduce((a,p)=>a+(md.pocketAmounts[p.id]||0),0);
+  const totalIncome=md.income.reduce((a,i)=>a+i.amount,0);
+  const activeBills=S.bills.filter(b=>b.active);
+  const totalBills=activeBills.reduce((a,b)=>a+b.amount,0);
+  const net=totalIncome-totalBills;
+  document.getElementById('bm').innerHTML=`
+    <div class="mc"><div class="ml">Pocket total</div><div class="mv">${euro(totalPockets)}</div><div class="ms">${mLabel}</div></div>
+    <div class="mc"><div class="ml">Income</div><div class="mv">${euro(totalIncome)}</div><div class="ms">${mLabel}</div></div>
+    <div class="mc"><div class="ml">Bills</div><div class="mv">${euro(totalBills)}</div><div class="ms">Active recurring</div></div>
+    <div class="mc"><div class="ml">Net (income − bills)</div><div class="mv" style="color:${net>=0?'#3B6D11':'#A32D2D'}">${net>=0?'':'-'}${euro(Math.abs(net))}</div></div>`;
+  document.getElementById('pockets-list').innerHTML=S.pockets.map(p=>`
+    <div class="pi">
+      <div class="fl"><div style="width:9px;height:9px;border-radius:50%;background:${p.color}"></div><span class="pn">${p.name}</span></div>
+      <div class="fl">
+        <input type="number" class="inp inp-sm" style="width:90px;text-align:right" value="${md.pocketAmounts[p.id]||0}" onchange="updatePocketAmount(${p.id},this.value)" placeholder="0">
+        <span style="font-size:12px;color:var(--color-text-tertiary)">€</span>
+      </div>
+    </div>`).join('');
+  document.getElementById('income-list').innerHTML=md.income.map(i=>`
+    <div class="pi">
+      <span class="pn">${i.name}</span>
+      <div class="fl">
+        <span class="tag tg">${i.freq}</span>
+        <span class="pv">${euro(i.amount)}</span>
+        <button onclick="removeMonthIncome('${S.budgetViewMonth}',${i.id})" style="background:none;border:none;cursor:pointer;font-size:12px;color:var(--color-text-tertiary)">✕</button>
+      </div>
+    </div>`).join('');
+  document.getElementById('budget-bills-total').textContent=euro(totalBills);
+  document.getElementById('budget-bills-list').innerHTML=activeBills.map(b=>`
+    <div class="pi"><span class="pn">${b.name}</span><div class="fl"><span class="tag ${catTag(b.cat)}">${b.cat}</span><span style="font-size:12px;color:var(--color-text-secondary)">Due ${b.due}th</span><span style="font-size:13px;font-weight:500">${euro(b.amount)}</span></div></div>`).join('');
+  document.getElementById('budget-summary').innerHTML=`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div style="padding:12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md)"><div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:3px">Total income</div><div style="font-size:18px;font-weight:500;color:#3B6D11">${euro(totalIncome)}</div></div>
+      <div style="padding:12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md)"><div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:3px">Total bills</div><div style="font-size:18px;font-weight:500;color:#A32D2D">${euro(totalBills)}</div></div>
+      <div style="padding:12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);grid-column:span 2"><div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:3px">Money left after bills</div><div style="font-size:22px;font-weight:500;color:${net>=0?'#185FA5':'#A32D2D'}">${net>=0?'':'-'}${euro(Math.abs(net))}</div></div>
+    </div>`;
+}
+function updatePocketAmount(pid,val){
+  const md=getMonthData(S.budgetViewMonth||curKey);
+  md.pocketAmounts[pid]=parseFloat(val)||0;
+  renderBudget();
+}
+function removeMonthIncome(key,id){
+  const md=getMonthData(key);
+  md.income=md.income.filter(i=>i.id!==id);
+  renderBudget();
+}
+function catTag(cat){return {Housing:'tb',Utilities:'ta',Entertainment:'tp',Health:'tg',Transport:'tg'}[cat]||'tr';}
+
+/* ── BILLS (editable) ── */
+function renderBills(){
+  const active=S.bills.filter(b=>b.active),inactive=S.bills.filter(b=>!b.active);
+  const tot=active.reduce((a,b)=>a+b.amount,0);
+  document.getElementById('bills-m').innerHTML=`
+    <div class="mc"><div class="ml">Monthly total</div><div class="mv">${euro(tot)}</div></div>
+    <div class="mc"><div class="ml">Yearly total</div><div class="mv">${euro(tot*12)}</div></div>
+    <div class="mc"><div class="ml">Active bills</div><div class="mv">${active.length}</div><div class="ms">${inactive.length} paused</div></div>`;
+  document.getElementById('bills-list').innerHTML=S.bills.map(b=>`
+    <div class="bill-edit-row" style="${!b.active?'opacity:0.5':''}">
+      <input class="inp inp-sm" value="${b.name}" onchange="editBill(${b.id},'name',this.value)" style="font-weight:500">
+      <input type="number" class="inp inp-sm" value="${b.amount}" onchange="editBill(${b.id},'amount',this.value)">
+      <select class="inp inp-sm" onchange="editBill(${b.id},'cat',this.value)">
+        ${['Housing','Utilities','Entertainment','Health','Transport','Other'].map(c=>`<option${b.cat===c?' selected':''}>${c}</option>`).join('')}
+      </select>
+      <input type="number" class="inp inp-sm" style="width:60px" value="${b.due}" min="1" max="31" onchange="editBill(${b.id},'due',this.value)">
+      <button onclick="toggleBillActive(${b.id})" class="btn ${b.active?'':'btnp'}" style="font-size:11px;white-space:nowrap">${b.active?'Pause':'Resume'}</button>
+      <button onclick="deleteBill(${b.id})" class="btn btnd" style="font-size:11px">Del</button>
+    </div>`).join('');
+}
+function editBill(id,field,val){
+  const b=S.bills.find(x=>x.id===id);if(!b)return;
+  if(field==='amount'||field==='due')b[field]=parseFloat(val)||0;
+  else b[field]=val;
+  renderBills();
+}
+function toggleBillActive(id){const b=S.bills.find(x=>x.id===id);if(b)b.active=!b.active;renderBills();}
+function deleteBill(id){if(confirm('Delete this bill?')){S.bills=S.bills.filter(x=>x.id!==id);renderBills();}}
+
+/* ── SAVINGS ── */
+function renderSavings(){
+  const tot=S.savings.reduce((a,b)=>a+b.amount,0);
+  const last=S.savings[S.savings.length-1]?.amount||0,prev=S.savings[S.savings.length-2]?.amount||0,diff=last-prev;
+  document.getElementById('sav-m').innerHTML=`
+    <div class="mc"><div class="ml">Total saved</div><div class="mv">${euro(tot)}</div></div>
+    <div class="mc"><div class="ml">Last entry</div><div class="mv">${euro(last)}</div></div>
+    <div class="mc"><div class="ml">vs prev</div><div class="mv" style="color:${diff>=0?'#3B6D11':'#A32D2D'}">${diff>=0?'+':''}${euro(diff)}</div></div>`;
+  setTimeout(()=>{
+    destroyChart('sav-chart');
+    const ctx=document.getElementById('sav-chart');if(!ctx)return;
+    charts['sav-chart']=new Chart(ctx,{type:'bar',data:{labels:S.savings.map(s=>s.label),datasets:[{label:'Saved',data:S.savings.map(s=>s.amount),backgroundColor:'rgba(24,95,165,.7)',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{font:{size:11},callback:v=>'€'+v},grid:{color:'rgba(128,128,128,.1)'}},x:{ticks:{font:{size:11}},grid:{display:false}}}}});
+  },80);
+  document.getElementById('sav-list').innerHTML=[...S.savings].reverse().map(s=>`<div class="pi"><span class="pn">${s.label}</span><div class="fl"><span class="pv">${euro(s.amount)}</span><button onclick="S.savings=S.savings.filter(x=>x.id!==${s.id});renderSavings();" style="background:none;border:none;cursor:pointer;font-size:12px;color:var(--color-text-tertiary)">✕</button></div></div>`).join('');
+}
+
+/* ── WEIGHT PAGE ── */
+function renderWeightPage(){
+  const sorted=[...S.weightLog].sort((a,b)=>a.date.localeCompare(b.date));
+  const latest=sorted[sorted.length-1]?.kg||0;
+  const first=sorted[0]?.kg||0;
+  const lost=+(first-latest).toFixed(1);
+  const goal=85;
+  const toGoal=+(latest-goal).toFixed(1);
+  document.getElementById('wt-metrics').innerHTML=`
+    <div class="mc"><div class="ml">Current</div><div class="mv">${latest} kg</div></div>
+    <div class="mc"><div class="ml">Starting</div><div class="mv">${first} kg</div></div>
+    <div class="mc"><div class="ml">Lost so far</div><div class="mv" style="color:#3B6D11">-${lost} kg</div></div>
+    <div class="mc"><div class="ml">To goal (${goal}kg)</div><div class="mv" style="color:${toGoal<=0?'#3B6D11':'#185FA5'}">${toGoal>0?toGoal+' kg':'Goal reached!'}</div></div>`;
+  setTimeout(()=>{
+    destroyChart('wt-chart-main');
+    const ctx=document.getElementById('wt-chart-main');if(!ctx)return;
+    const goalLine=sorted.map(()=>goal);
+    charts['wt-chart-main']=new Chart(ctx,{
+      type:'line',
+      data:{
+        labels:sorted.map(d=>d.date.slice(5)),
+        datasets:[
+          {label:'Weight (kg)',data:sorted.map(d=>d.kg),borderColor:'#185FA5',backgroundColor:'rgba(24,95,165,.08)',tension:.4,pointRadius:4,fill:true,borderDash:[]},
+          {label:'Goal (85kg)',data:goalLine,borderColor:'#3B6D11',borderDash:[5,4],pointRadius:0,borderWidth:1.5,fill:false,backgroundColor:'transparent'},
+        ]
+      },
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{font:{size:11},callback:v=>v+'kg'},grid:{color:'rgba(128,128,128,.1)'},min:83},x:{ticks:{font:{size:10}},grid:{display:false}}}}
+    });
+  },80);
+  document.getElementById('wt-log').innerHTML=[...sorted].reverse().map(e=>`
+    <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);align-items:center;">
+      <span style="font-size:13px;color:var(--color-text-secondary)">${fmtDate(e.date)}</span>
+      <span style="font-size:14px;font-weight:500;color:#185FA5">${e.kg} kg</span>
+      <button onclick="deleteWeight(${e.id})" style="background:none;border:none;cursor:pointer;font-size:12px;color:var(--color-text-tertiary)">✕</button>
+    </div>`).join('');
+}
+function deleteWeight(id){S.weightLog=S.weightLog.filter(e=>e.id!==id);renderWeightPage();}
+
+/* ── PROJECTS ── */
+function renderProjects(){
+  setTimeout(()=>{
+    destroyChart('proj-chart');
+    const ctx=document.getElementById('proj-chart');if(!ctx)return;
+    charts['proj-chart']=new Chart(ctx,{type:'bar',data:{labels:S.projects.map(p=>p.name),datasets:[{label:'Done',data:S.projects.map(p=>p.todos.filter(t=>t.done).length),backgroundColor:'rgba(24,95,165,.75)',borderRadius:4,stack:'s'},{label:'Left',data:S.projects.map(p=>p.todos.filter(t=>!t.done).length),backgroundColor:'rgba(180,180,180,.25)',borderRadius:4,stack:'s'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{stacked:true,ticks:{font:{size:12}}},y:{stacked:true,ticks:{stepSize:1,font:{size:11}},grid:{color:'rgba(128,128,128,.1)'}}}}});
+  },80);
+  document.getElementById('proj-list').innerHTML=S.projects.map(p=>{
+    const d=p.todos.filter(t=>t.done).length,tot=p.todos.length,pct=tot?Math.round(d/tot*100):0;
+    return `<div class="card mb12"><div class="flb mb12"><div class="fl"><div style="width:11px;height:11px;border-radius:50%;background:${p.color}"></div><span style="font-size:14px;font-weight:500">${p.name}</span><span class="tag tb">${pct}%</span></div><button class="btn" style="font-size:11px" onclick="addTodoModal(${p.id})">+ Task</button></div><div class="pb mb12"><div class="pbf" style="width:${pct}%;background:${p.color}"></div></div>${p.todos.map(t=>`<div style="display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary);"><div onclick="toggleTodo(${p.id},${t.id})" style="width:15px;height:15px;min-width:15px;border:1.5px solid var(--color-border-secondary);border-radius:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;${t.done?'background:#185FA5;border-color:#185FA5;color:white;font-size:9px;':''}">${t.done?'✓':''}</div><span style="flex:1;font-size:13px;${t.done?'text-decoration:line-through;color:var(--color-text-tertiary)':''}">${t.text}</span><button onclick="pinTodo(${p.id},${t.id},'${p.name.replace(/'/g,"\\'")}')" style="background:none;border:none;cursor:pointer;font-size:13px;color:${t.important?'#BA7517':'var(--color-text-tertiary)'}">★</button></div>`).join('')}</div>`;
+  }).join('');
+}
+function toggleTodo(pid,tid){const p=S.projects.find(x=>x.id===pid),t=p.todos.find(x=>x.id===tid);t.done=!t.done;renderProjects();}
+function pinTodo(pid,tid,pname){
+  const p=S.projects.find(x=>x.id===pid),t=p.todos.find(x=>x.id===tid);
+  t.important=!t.important;
+  const ref=`${pid}-${tid}`;
+  if(t.important){if(!S.important.find(x=>x.ref===ref))S.important.push({id:ref,ref,text:t.text,source:pname});}
+  else S.important=S.important.filter(x=>x.ref!==ref);
+  renderProjects();
+}
+function addTodoModal(pid){S.activeModal={type:'todo',pid};document.getElementById('modal-title').textContent='Add task';document.getElementById('modal-body').innerHTML=`<div class="fr"><label class="fl2">Task name</label><input class="inp" id="m-text" placeholder="What needs doing?"></div>`;document.getElementById('modal').style.display='flex';}
+
+/* ── WISHLIST ── */
+function renderWishlist(){
+  const cats=[...new Set(S.wishlist.map(w=>w.cat))];
+  document.getElementById('wish-list').innerHTML=cats.map(cat=>{
+    const items=S.wishlist.filter(w=>w.cat===cat);
+    return `<div class="card mb12"><div class="flb mb12"><div class="st" style="margin:0">${cat}</div><span class="tag tb">${items.length}</span></div>${items.map(w=>`<div style="display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);"><span style="font-size:15px">${w.ico}</span><span style="flex:1;font-size:13px">${w.name}</span><button onclick="S.wishlist=S.wishlist.filter(x=>x.id!==${w.id});renderWishlist();" style="background:none;border:none;cursor:pointer;font-size:12px;color:var(--color-text-tertiary)">✕</button></div>`).join('')}</div>`;
+  }).join('');
+}
+
+/* ── FITNESS ── */
+function renderFitness(){
+  const sorted=[...S.weightLog].sort((a,b)=>a.date.localeCompare(b.date));
+  const cur=sorted[sorted.length-1]?.kg||0,start=sorted[0]?.kg||0;
+  document.getElementById('fit-m').innerHTML=`
+    <div class="mc"><div class="ml">Current weight</div><div class="mv">${cur} kg</div></div>
+    <div class="mc"><div class="ml">Lost so far</div><div class="mv" style="color:#3B6D11">-${(start-cur).toFixed(1)} kg</div></div>
+    <div class="mc"><div class="ml">Sessions logged</div><div class="mv">${S.sessions.length+7}</div></div>`;
+  document.getElementById('wk-btns').innerHTML=['W0','W1','W2','W3','W4','W5','W6','W7'].map((w,i)=>`<button class="wkb ${S.currentWeek===i?'active':''}" onclick="selWeek(${i})">${w}</button>`).join('');
+  ['push','pull','legs'].forEach(type=>{
+    document.getElementById(type+'-list').innerHTML=S.workoutDef[type].map(ex=>{
+      const key=`${type}|${ex.name}|w${S.currentWeek}`;
+      const c=S.customSets[key];
+      const reps=c?c.reps:ex.weeks[S.currentWeek]||'—';
+      const wt=c?c.weight:ex.weights?ex.weights[S.currentWeek]||'—':'—';
+      const sets=c?c.sets:'3';
+      const bestWt=ex.weights?Math.max(...ex.weights.map(w=>parseFloat(w)).filter(n=>!isNaN(n))):0;
+      const nm=ex.name.replace(/'/g,"\\'");
+      return `<div class="ex-row"><div><div class="ex-name">${ex.name}</div>${bestWt?`<div class="ex-best">Best: ${bestWt}kg</div>`:''}</div><input class="inp inp-sm" value="${reps}" style="width:76px" onchange="upSet('${type}','${nm}',${S.currentWeek},'reps',this.value)"><input class="inp inp-sm" value="${sets}" style="width:48px" onchange="upSet('${type}','${nm}',${S.currentWeek},'sets',this.value)"><input class="inp inp-sm" value="${wt}" style="width:66px" onchange="upSet('${type}','${nm}',${S.currentWeek},'weight',this.value)"><button onclick="delete S.customSets['${type}|${nm}|w${S.currentWeek}'];renderFitness();" style="background:none;border:none;cursor:pointer;font-size:12px;color:var(--color-text-tertiary)" title="Reset">↺</button></div>`;
+    }).join('');
+  });
+  document.getElementById('ses-log').innerHTML=S.sessions.length?[...S.sessions].reverse().map(s=>`<div class="ses-row"><div><div style="font-size:13px;font-weight:500">${s.type} session</div><div style="font-size:12px;color:var(--color-text-secondary);margin-top:2px">${s.notes||'No notes'}</div></div><span class="tag tb">${s.date}</span></div>`).join(''):'<div style="color:var(--color-text-tertiary);font-size:13px;padding:8px 0">No sessions logged yet.</div>';
+}
+function selWeek(i){S.currentWeek=i;renderFitness();}
+function upSet(type,name,week,field,val){
+  const key=`${type}|${name}|w${week}`;
+  if(!S.customSets[key]){const ex=S.workoutDef[type].find(e=>e.name===name);S.customSets[key]={reps:ex.weeks[week]||'',sets:'3',weight:ex.weights?ex.weights[week]||'':''};}
+  S.customSets[key][field]=val;
+}
+
+/* ── MODAL ── */
+function openModal(type,extra){
+  S.activeModal={type,...(extra||{})};
+  const titles={pocket:'Add pocket',income:'Add income',bill:'Add bill',saving:'Log savings',project:'New project',wish:'Add to wishlist',important:'Add important task',note:'Add note',workout:'Log workout session',weight:'Log weight'};
+  document.getElementById('modal-title').textContent=titles[type]||'Add';
+  const bodies={
+    pocket:`<div class="fr"><label class="fl2">Pocket name</label><input class="inp" id="m-name" placeholder="e.g. Holidays"></div>`,
+    income:`<div class="fr"><label class="fl2">Source name</label><input class="inp" id="m-name" placeholder="e.g. Salary"></div><div class="fr"><label class="fl2">Amount (€)</label><input type="number" class="inp" id="m-amount" placeholder="0"></div><div class="fr"><label class="fl2">Frequency</label><select class="inp" id="m-freq"><option>Monthly</option><option>Weekly</option><option>Variable</option></select></div>`,
+    bill:`<div class="fr"><label class="fl2">Name</label><input class="inp" id="m-name" placeholder="e.g. Netflix"></div><div class="fr"><label class="fl2">Amount (€)</label><input type="number" class="inp" id="m-amount" placeholder="0"></div><div class="fr"><label class="fl2">Due day</label><input type="number" class="inp" id="m-due" placeholder="1–31" min="1" max="31"></div><div class="fr"><label class="fl2">Category</label><select class="inp" id="m-cat"><option>Housing</option><option>Utilities</option><option>Entertainment</option><option>Health</option><option>Transport</option><option>Other</option></select></div>`,
+    saving:`<div class="fr"><label class="fl2">Label (e.g. May 2026)</label><input class="inp" id="m-label" placeholder="Month Year"></div><div class="fr"><label class="fl2">Amount saved (€)</label><input type="number" class="inp" id="m-amount" placeholder="0"></div>`,
+    project:`<div class="fr"><label class="fl2">Project name</label><input class="inp" id="m-name" placeholder="e.g. Client App"></div>`,
+    wish:`<div class="fr"><label class="fl2">What do you want to do?</label><input class="inp" id="m-name" placeholder="e.g. Visit Lisbon"></div><div class="fr"><label class="fl2">Category</label><select class="inp" id="m-cat"><option>Travel</option><option>Skills</option><option>Personal</option><option>Fitness</option><option>Other</option></select></div>`,
+    important:`<div class="fr"><label class="fl2">Task</label><input class="inp" id="m-text" placeholder="Important task..."></div><div class="fr"><label class="fl2">Source</label><input class="inp" id="m-src" placeholder="e.g. Work, Personal"></div>`,
+    note:`<div class="fr"><label class="fl2">Date</label><input type="date" class="inp" id="m-date" value="${TODAYSTR}"></div><div class="fr"><label class="fl2">Note</label><textarea class="inp" id="m-note" placeholder="Write your note..." style="min-height:90px"></textarea></div>`,
+    workout:`<div class="fr"><label class="fl2">Date</label><input type="date" class="inp" id="m-date" value="${TODAYSTR}"></div><div class="fr"><label class="fl2">Session type</label><select class="inp" id="m-type"><option>Push</option><option>Pull</option><option>Legs</option><option>Full body</option></select></div><div class="fr"><label class="fl2">Notes</label><input class="inp" id="m-notes" placeholder="How did it go?"></div>`,
+    weight:`<div class="fr"><label class="fl2">Date</label><input type="date" class="inp" id="m-date" value="${TODAYSTR}"></div><div class="fr"><label class="fl2">Weight (kg)</label><input type="number" class="inp" id="m-kg" placeholder="e.g. 90.5" step="0.1"></div>`,
+    todo:`<div class="fr"><label class="fl2">Task name</label><input class="inp" id="m-text" placeholder="What needs doing?"></div>`,
+  };
+  document.getElementById('modal-body').innerHTML=bodies[type]||'';
+  document.getElementById('modal').style.display='flex';
+  setTimeout(()=>{const f=document.querySelector('#modal-body input,#modal-body textarea');if(f)f.focus();},60);
+}
+function closeModal(){document.getElementById('modal').style.display='none';S.activeModal=null;}
+function g(id){const el=document.getElementById(id);return el?el.value:'';}
+const pcolors=['#185FA5','#1D9E75','#BA7517','#D85A30','#534AB7','#D4537E'];
+const wicos={'Travel':'✈','Skills':'♪','Personal':'◉','Fitness':'◈','Other':'★'};
+
+function saveModal(){
+  const m=S.activeModal;if(!m)return;
+  if(m.type==='pocket'){
+    const n=g('m-name');if(!n)return;
+    const p={id:Date.now(),name:n,color:pcolors[S.pockets.length%pcolors.length]};
+    S.pockets.push(p);
+    Object.keys(S.monthlyData).forEach(k=>{S.monthlyData[k].pocketAmounts[p.id]=0;});
+    renderBudget();
+  } else if(m.type==='income'){
+    const n=g('m-name'),a=parseFloat(g('m-amount'))||0,f=g('m-freq');if(!n)return;
+    const md=getMonthData(S.budgetViewMonth||curKey);
+    md.income.push({id:Date.now(),name:n,amount:a,freq:f});
+    renderBudget();
+  } else if(m.type==='bill'){
+    const n=g('m-name'),a=parseFloat(g('m-amount'))||0,d=parseInt(g('m-due'))||1,c=g('m-cat');if(!n)return;
+    S.bills.push({id:Date.now(),name:n,amount:a,due:d,cat:c,active:true});
+    renderBills();
+  } else if(m.type==='saving'){
+    const l=g('m-label'),a=parseFloat(g('m-amount'))||0;if(!l)return;
+    S.savings.push({id:Date.now(),label:l,amount:a});renderSavings();
+  } else if(m.type==='project'){
+    const n=g('m-name');if(!n)return;
+    S.projects.push({id:Date.now(),name:n,color:pcolors[S.projects.length%pcolors.length],todos:[]});renderProjects();
+  } else if(m.type==='wish'){
+    const n=g('m-name'),c=g('m-cat');if(!n)return;
+    S.wishlist.push({id:Date.now(),name:n,cat:c,ico:wicos[c]||'★'});renderWishlist();
+  } else if(m.type==='important'){
+    const t=g('m-text'),src=g('m-src')||'Manual';if(!t)return;
+    S.important.push({id:Date.now(),text:t,source:src});renderImportant();
+  } else if(m.type==='note'){
+    const d=g('m-date'),t=g('m-note');if(!d||!t)return;
+    const ex=S.notes.findIndex(n=>n.date===d);
+    if(ex>=0)S.notes[ex].text=t;else S.notes.unshift({id:Date.now(),date:d,text:t});
+    renderNotes();
+  } else if(m.type==='workout'){
+    const d=g('m-date'),tp=g('m-type'),nt=g('m-notes');if(!d)return;
+    S.sessions.push({id:Date.now(),date:d,type:tp,notes:nt});renderFitness();
+  } else if(m.type==='weight'){
+    const d=g('m-date'),kg=parseFloat(g('m-kg'));if(!d||isNaN(kg))return;
+    const ex=S.weightLog.findIndex(e=>e.date===d);
+    if(ex>=0)S.weightLog[ex].kg=kg;else S.weightLog.push({id:Date.now(),date:d,kg});
+    renderWeightPage();renderHome();
+  } else if(m.type==='todo'){
+    const t=g('m-text');if(!t)return;
+    const p=S.projects.find(x=>x.id===m.pid);
+    p.todos.push({id:Date.now(),text:t,done:false,important:false});renderProjects();
+  }
+  closeModal();renderHome();
+}
+
+S.budgetViewMonth=curKey;
+getMonthData(curKey).pocketAmounts={1:2840,2:650,3:1200,4:180};
+renderHome();
+</script>
